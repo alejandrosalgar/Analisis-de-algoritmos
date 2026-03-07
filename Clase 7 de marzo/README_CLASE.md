@@ -51,6 +51,83 @@ La programación dinámica puede implementarse de dos maneras típicas:
 5. **Analizar complejidad**  
    Tiempo: normalmente número de subproblemas × coste por subproblema. Espacio: tamaño de la tabla (a veces se puede reducir a unas pocas variables).
 
+---
+
+### 1.4 Ejemplo introductorio: Fibonacci con programación dinámica
+
+La sucesión de **Fibonacci** es el ejemplo más sencillo para ver la diferencia entre recursión ingenua (costosa) y programación dinámica (eficiente).
+
+**Definición:** \(F_0 = 0\), \(F_1 = 1\), y \(F_n = F_{n-1} + F_{n-2}\) para \(n \geq 2\).
+
+#### Versión recursiva ingenua (sin DP)
+
+```python
+def fib_naive(n: int) -> int:
+    if n <= 1:
+        return n
+    return fib_naive(n - 1) + fib_naive(n - 2)
+```
+
+- **Problema:** Para calcular `fib_naive(n)` se calculan muchas veces los mismos valores (por ejemplo `fib_naive(2)` se repite una y otra vez). El árbol de llamadas crece de forma exponencial.
+- **Complejidad:** Tiempo O(2^n), espacio O(n) por la pila de recursión.
+
+#### Versión con memoización (top-down)
+
+Guardamos cada resultado la primera vez que lo calculamos y lo reutilizamos.
+
+```python
+def fib_memo(n: int) -> int:
+    memo = {}
+    def rec(i: int) -> int:
+        if i <= 1:
+            return i
+        if i in memo:
+            return memo[i]
+        memo[i] = rec(i - 1) + rec(i - 2)
+        return memo[i]
+    return rec(n)
+```
+
+- **Complejidad:** Tiempo O(n) — cada subproblema se resuelve una sola vez. Espacio O(n) por el diccionario y la pila.
+
+#### Versión con tabulación (bottom-up)
+
+Rellenamos una tabla en orden, de 0 a n.
+
+```python
+def fib_tab(n: int) -> int:
+    if n <= 1:
+        return n
+    dp = [0] * (n + 1)
+    dp[0] = 0
+    dp[1] = 1
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[n]
+```
+
+- **Complejidad:** Tiempo O(n), espacio O(n) por el arreglo.
+
+#### Versión optimizada en espacio (solo dos variables)
+
+Como solo necesitamos \(F_{i-1}\) y \(F_{i-2}\) para calcular \(F_i\):
+
+```python
+def fib_opt(n: int) -> int:
+    if n <= 1:
+        return n
+    prev2 = 0
+    prev1 = 1
+    for i in range(2, n + 1):
+        actual = prev1 + prev2
+        prev2, prev1 = prev1, actual
+    return prev1
+```
+
+- **Complejidad:** Tiempo O(n), espacio **O(1)**.
+
+**Resumen:** Fibonacci tiene subproblemas solapados (los mismos \(F_k\) se calculan muchas veces en la recursión ingenua). Al guardar los resultados (memoización o tabulación) pasamos de tiempo exponencial a lineal. Este mismo patrón aparece en Climbing Stairs y en muchos otros problemas de DP.
+
 A continuación se desarrollan **dos problemas clásicos de LeetCode** con esta metodología, paso a paso en Python.
 
 ---
@@ -288,6 +365,7 @@ Resultado: **6**.
 | **Definición DP** | Resolver por subproblemas reutilizando resultados (evitar recalcular). |
 | **Condiciones** | Subestructura óptima + subproblemas solapados. |
 | **Implementación** | Memoización (top-down) o tabulación (bottom-up); a veces se puede reducir espacio a O(1). |
+| **Ejemplo intro** | Fibonacci: recursión O(2^n) vs memoización/tabulación O(n) vs optimización O(1) espacio. |
 | **Ejercicio 1** | Climbing Stairs: recurrencia tipo Fibonacci, tabulación y optimización a O(1) espacio. |
 | **Ejercicio 2** | Maximum Subarray: Kadane, subproblema “mejor subarreglo que termina en i”, respuesta = max(dp). |
 
