@@ -96,4 +96,4 @@ Según indicación del docente (repositorio, plataforma o correo):
 
 ---
 
-**Fecha del examen / entrega:** Según indicación del profesor en clase o en Teams.
+**Fecha del examen / entrega:** Sabado 14 de Marzo 12 medio dia.
