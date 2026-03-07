@@ -88,7 +88,7 @@ Según indicación del docente (repositorio, plataforma o correo):
 
 1. **Por cada ejercicio:**  
    - Enlace al problema en LeetCode.  
-   - Código de la solución (Python).  
+   - Código de la solución.  
    - Pantallazo o comprobante de **Accepted** (opcional si el docente lo pide).  
    - Párrafo o comentarios con **justificación greedy** y **análisis de complejidad**.
 
