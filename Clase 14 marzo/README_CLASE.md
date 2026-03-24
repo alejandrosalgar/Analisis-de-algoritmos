@@ -44,8 +44,8 @@ Los **casos base** suelen ser la primera fila, la primera columna o la diagonal,
 
 ### 2.3 Complejidad típica
 
-- **Tiempo:** \(O(n \cdot m)\) si la tabla es de tamaño \(n \times m\) y cada celda se calcula en \(O(1)\) o en tiempo constante respecto a un número fijo de vecinos.
-- **Espacio:** \(O(n \cdot m)\) con la tabla completa. En algunos problemas se puede **reducir espacio** a una o dos filas (o columnas) si la recurrencia solo depende de la fila anterior.
+- **Tiempo:** \(O(n x m)\) si la tabla es de tamaño \(n x m\) y cada celda se calcula en \(O(1)\) o en tiempo constante respecto a un número fijo de vecinos.
+- **Espacio:** \(O(n x m)\) con la tabla completa. En algunos problemas se puede **reducir espacio** a una o dos filas (o columnas) si la recurrencia solo depende de la fila anterior.
 
 ---
 
@@ -117,8 +117,8 @@ def coinChange(coins: list[int], amount: int) -> int:
     return dp[amount] if dp[amount] != INF else -1
 ```
 
-- **Tiempo:** \(O(\text{amount} \times \text{len(coins)})\).
-- **Espacio:** \(O(\text{amount})\).
+- **Tiempo:** \(O(n*n)\).
+- **Espacio:** \(O(n)\).
 
 ---
 
